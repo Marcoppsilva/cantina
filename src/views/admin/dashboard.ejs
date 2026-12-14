@@ -1,0 +1,84 @@
+<div class="min-h-screen bg-slate-100">
+
+    <header class="bg-white shadow-sm px-6 py-4 flex
+                   justify-between items-center">
+
+        <h1 class="text-xl font-bold text-slate-800">
+            Área de Gestão
+        </h1>
+
+        <div class="flex items-center gap-4">
+
+            <span class="text-slate-600">
+                Olá, <%= user.name %>
+            </span>
+
+            <form action="/logout" method="POST">
+
+                <input
+                    type="hidden"
+                    name="_csrf"
+                    value="<%= csrfToken %>"
+                >
+
+                <button
+                    type="submit"
+                    class="px-4 py-2 bg-red-600
+                           text-white rounded-lg
+                           hover:bg-red-700">
+                    Terminar sessão
+                </button>
+
+            </form>
+
+        </div>
+
+    </header>
+
+    <main class="p-8">
+
+        <h2 class="text-2xl font-bold text-slate-800 mb-2">
+            Dashboard
+        </h2>
+
+        <p class="text-slate-500">
+            Bem-vindo à área de administração.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <h3 class="text-slate-500 text-sm">
+                    Utilizador
+                </h3>
+
+                <p class="text-xl font-bold mt-2">
+                    <%= user.username %>
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <h3 class="text-slate-500 text-sm">
+                    Perfil
+                </h3>
+
+                <p class="text-xl font-bold mt-2">
+                    <%= user.role %>
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <h3 class="text-slate-500 text-sm">
+                    Estado
+                </h3>
+
+                <p class="text-xl font-bold text-emerald-600 mt-2">
+                    Autenticado
+                </p>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
