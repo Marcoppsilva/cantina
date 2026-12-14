@@ -1,39 +1,4 @@
-<div class="min-h-screen bg-slate-100">
-
-    <header class="bg-white shadow-sm px-6 py-4 flex
-                   justify-between items-center">
-
-        <h1 class="text-xl font-bold text-slate-800">
-            Área de Gestão
-        </h1>
-
-        <div class="flex items-center gap-4">
-
-            <span class="text-slate-600">
-                Olá, <%= user.name %>
-            </span>
-
-            <form action="/logout" method="POST">
-
-                <input
-                    type="hidden"
-                    name="_csrf"
-                    value="<%= csrfToken %>"
-                >
-
-                <button
-                    type="submit"
-                    class="px-4 py-2 bg-red-600
-                           text-white rounded-lg
-                           hover:bg-red-700">
-                    Terminar sessão
-                </button>
-
-            </form>
-
-        </div>
-
-    </header>
+<%- include('../partials/header') %>
 
     <main class="p-8">
 
@@ -82,3 +47,5 @@
     </main>
 
 </div>
+
+<%- include('../partials/footer') %>

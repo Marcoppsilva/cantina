@@ -5,9 +5,9 @@ import { loginLimiter } from '../middlewares/login-limiter.middleware.js';
 
 const router = Router();
 
-router.get('/login', authController.showLogin);
+router.get('/', authController.showLogin);
 
-router.post('/login', loginLimiter, authController.login);
+router.post('/', loginLimiter, authController.login);
 
 router.post('/logout', authController.logout);
 

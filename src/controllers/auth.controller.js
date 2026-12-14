@@ -3,7 +3,7 @@ import * as authService from '../services/auth.service.js';
 export function showLogin(req, res) {
 
     if (req.session.user) {
-        return res.redirect('/admin');
+        return res.redirect('/admin/dashboard');
     }
 
     res.render('auth/login', {
@@ -13,11 +13,8 @@ export function showLogin(req, res) {
 }
 
 export async function login(req, res, next) {
-
     try {
-
         const { username, password, remember } = req.body;
-
         if (
             typeof username !== 'string' ||
             typeof password !== 'string' ||
@@ -67,7 +64,7 @@ export async function login(req, res, next) {
                     return next(error);
                 }
 
-                res.redirect('/admin');
+                res.redirect('/admin/dashboard');
             });
 
         });
@@ -92,6 +89,6 @@ export function logout(req, res, next) {
             path: '/'
         });
 
-        res.redirect('/login');
+        res.redirect('/');
     });
 }

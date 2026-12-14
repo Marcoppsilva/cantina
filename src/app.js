@@ -24,6 +24,7 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
 app.use(expressLayouts);
+app.set('layout', 'admin/layout');
 
 // Processamento de dados
 app.use(express.json());
